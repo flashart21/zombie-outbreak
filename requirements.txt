@@ -1,0 +1,4 @@
+# The game runs in the browser (Pyodide). These are only needed to run the tests locally.
+networkx>=3.2
+pytest>=8.0
+hypothesis>=6.100

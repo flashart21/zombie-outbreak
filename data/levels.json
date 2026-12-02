@@ -1,0 +1,199 @@
+[
+ {
+  "id": "first-bite",
+  "name": "1. First Bite",
+  "map": "Library wing",
+  "lesson": "A zombie is loose in the Video-Conference Room. Each hour it tries to bite the buildings next to it. Click a building to barricade it with planks: zombies cannot bite through. Clicked by mistake? Click again to take the planks back.",
+  "buildings": [
+   "visio",
+   "formation_continue",
+   "laboratoires",
+   "cedoc",
+   "bibliotheque",
+   "centre_info",
+   "salles_cours",
+   "labo_langues",
+   "amphis"
+  ],
+  "patient_zero": "visio",
+  "rules": {
+   "p": 0.6,
+   "strength": 3,
+   "planks": 2,
+   "plank_every": 2,
+   "dawn": 5,
+   "hidden": false,
+   "break_chance": 0
+  },
+  "goal": 60,
+  "events": false,
+  "twist": {
+   "hour": 2,
+   "type": "outbreak",
+   "warning": "Radio: a student who skipped three nights of sleep just collapsed somewhere on campus...",
+   "text": "A second outbreak! Someone woke up wrong in the {node}."
+  },
+  "note": {
+   "kind": "sms",
+   "title": "Text messages · 1:47 a.m.",
+   "lines": [
+    "Yasmine: did u take the NoSleep pill too??",
+    "Yasmine: 3 nights awake, revised EVERYTHING 😅",
+    "Yasmine: head buzzing. going to the video room to lie down",
+    "Yasmine: it's so cold in here",
+    "Yasmine: why can't i stop being hungry"
+   ],
+   "hint": "Zombies only bite next door. Barricade the buildings touching them."
+  }
+ },
+ {
+  "id": "hold-the-doors",
+  "name": "2. Hold the Doors",
+  "map": "Dorms and dining hall",
+  "lesson": "New rule: zombies hammer barricades, and a barricade can break. The little squares above a roof show how strong it is. In a later hour, click a barricaded building again to make it stronger.",
+  "buildings": [
+   "kiosque",
+   "cafeteria",
+   "restaurant",
+   "foyer",
+   "infirmerie",
+   "residence_1",
+   "residence_2",
+   "residence_3",
+   "gymnase",
+   "terrains"
+  ],
+  "patient_zero": "gymnase",
+  "rules": {
+   "p": 0.5,
+   "strength": 2,
+   "planks": 2,
+   "plank_every": 2,
+   "dawn": 8,
+   "hidden": false
+  },
+  "goal": 55,
+  "events": false,
+  "twist": {
+   "hour": 3,
+   "type": "open_door",
+   "warning": "Radio: the night guard is panicking. He says he hears his friends knocking...",
+   "text": "The guard opened a door! The barricade at the {node} is gone."
+  },
+  "note": {
+   "kind": "log",
+   "title": "Night guard's logbook · Dorms",
+   "lines": [
+    "23:40 Students knocking on the dorm doors. They don't answer when I call their names.",
+    "00:15 The planks crack every time they hit them. Not built for this.",
+    "00:30 I think I hear my friend Karim out there. Maybe I should open."
+   ],
+   "hint": "Barricades crack under the hammering. Click them again in a later hour to reinforce."
+  }
+ },
+ {
+  "id": "patient-zero",
+  "name": "3. Patient Zero",
+  "map": "The whole campus",
+  "lesson": "New rule: nobody knows where it starts. A bitten building blinks orange for one hour, then turns red. Also, random events now happen: crowds and blocked roads. Read the report under the map after each hour.",
+  "buildings": "all",
+  "patient_zero": null,
+  "rules": {
+   "p": 0.5,
+   "strength": 3,
+   "planks": 2,
+   "plank_every": 2,
+   "dawn": 10,
+   "hidden": true
+  },
+  "goal": 55,
+  "events": true,
+  "twist": {
+   "hour": 4,
+   "type": "cover_up",
+   "length": 2,
+   "warning": "Radio: the administration wants to talk to everyone. Static on the line...",
+   "text": "Cover-up! The administration cut the alarms: for 2 hours you will not see who gets bitten."
+  },
+  "note": {
+   "kind": "email",
+   "title": "From: Administration · CONFIDENTIAL",
+   "lines": [
+    "Subject: Research Lab sleep trial. DO NOT FORWARD",
+    "40 student volunteers received the NoSleep pill before the exams. Some 'reactions' were observed.",
+    "Avoid panic at all costs. If needed, the alarms will be switched off."
+   ],
+   "hint": "Nobody knows where it starts. Watch for buildings blinking orange."
+  }
+ },
+ {
+  "id": "nightmare",
+  "name": "4. Nightmare",
+  "map": "The whole campus",
+  "lesson": "Everything at once, faster, for 12 hours. Good luck.",
+  "buildings": "all",
+  "patient_zero": null,
+  "rules": {
+   "p": 0.55,
+   "strength": 3,
+   "planks": 2,
+   "plank_every": 2,
+   "dawn": 12,
+   "hidden": true
+  },
+  "goal": 42,
+  "events": true,
+  "twist": {
+   "hour": 5,
+   "type": "blackout",
+   "warning": "Radio: the generator is making a strange noise...",
+   "text": "Blackout! The electric locks fail: every barricade loses 1 point. Broken: {node}."
+  },
+  "note": {
+   "kind": "notebook",
+   "title": "Researcher's notebook · torn pages",
+   "lines": [
+    "Day 3. Subjects stop sleeping entirely. Aggression.",
+    "Day 4. It spreads by bite. Faster every night.",
+    "If anyone reads this: the campus is a graph. Cut it at the crossroads."
+   ],
+   "hint": "Fewer planks. Guard the buildings that connect many roads."
+  }
+ },
+ {
+  "id": "the-cure",
+  "name": "5. The Cure",
+  "map": "The whole campus",
+  "lesson": "New rule: a bitten building blinks orange before it turns — use a medic kit (💉) to cure it and save those students.",
+  "buildings": "all",
+  "patient_zero": null,
+  "rules": {
+   "p": 0.6,
+   "strength": 2,
+   "planks": 2,
+   "plank_every": 2,
+   "medkits": 2,
+   "hidden": true,
+   "dawn": 12
+  },
+  "goal": 60,
+  "events": true,
+  "twist": {
+   "hour": 3,
+   "type": "hunt",
+   "node": "infirmerie",
+   "warning": "Radio: they smell the antidote. They are turning towards the Infirmary...",
+   "text": "The horde hunts the {node}, where the medic kits are stored. Lose it and you lose the kits."
+  },
+  "note": {
+   "kind": "formula",
+   "title": "Scrap of paper · Infirmary",
+   "lines": [
+    "ANTIDOTE. 2 doses. Kept in the Infirmary.",
+    "Inject while the subject is still turning (orange). Useless once red.",
+    "I left the list of all 40 subjects with the doses. It's the last name that scares me."
+   ],
+   "hint": "A medic kit saves one orange building. Do not lose the Infirmary."
+  }
+ }
+]

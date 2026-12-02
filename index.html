@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZombieOutbreak</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧟</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Special+Elite&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; background: #08070a; color: #e8e2d4; }
+    #loading { position: fixed; inset: 0; display: grid; place-items: center; z-index: 30; background: #08070a; text-align: center; }
+    #loading h1 { font: 400 3rem Creepster, cursive; color: #d0101e; letter-spacing: 3px; }
+    #loading p { font-family: 'Special Elite', monospace; color: #8a8378; }
+  </style>
+</head>
+<body>
+  <!-- Shown while Python starts. Everything else (page, game, sound) is built by the Python package ui/. -->
+  <div id="loading" class="overlay">
+    <div class="loading-box">
+      <h1 class="logo">🎃 ZombieOutbreak 🦇</h1>
+      <p class="flicker-text" id="loading-text">Raising the dead...</p>
+      <div class="loader"><div></div></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+  <script>
+    // Start Python in the browser, copy the project's Python files into it, then hand over to ui/main.py.
+    const FILES = ["zombie/__init__.py", "zombie/campus.py", "zombie/simulation.py", "zombie/events.py",
+      "zombie/strategy.py", "zombie/debrief.py", "zombie/game.py", "zombie/web_api.py",
+      "ui/__init__.py", "ui/dom.py", "ui/style.py", "ui/page.py", "ui/sound.py", "ui/app.py", "ui/main.py",
+      "data/campus.json", "data/events.json", "data/levels.json"];
+    const say = (text) => { document.getElementById("loading-text").textContent = text; };
+    (async () => {
+      const py = await loadPyodide();
+      say("Digging up the graph library...");
+      await py.loadPackage(new URL("web/vendor/networkx-3.3-py3-none-any.whl", location.href).href);
+      say("Waking the dead...");
+      for (const dir of ["zombie", "ui", "data"]) py.FS.mkdirTree("/home/pyodide/" + dir);
+      for (const file of FILES) py.FS.writeFile("/home/pyodide/" + file, await (await fetch(file)).text());
+      py.runPython("import os, sys; os.chdir('/home/pyodide'); sys.path.insert(0, '/home/pyodide')");
+      py.pyimport("ui.main").start();
+    })().catch((err) => { say("The dead refused to rise: " + err.message); console.error(err); });
+  </script>
+</body>
+</html>
